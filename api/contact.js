@@ -28,15 +28,8 @@
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f2;padding:32px 16px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid rgba(47,95,208,0.18);">
-        <tr><td style="padding:24px 28px;border-bottom:1px solid rgba(47,95,208,0.18);">
-          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-            <td style="width:28px;height:28px;background:#c93c30;"></td><td style="width:4px;"></td>
-            <td style="width:28px;height:28px;background:#1f7a4d;"></td><td style="width:12px;"></td>
-            <td style="font-size:14px;letter-spacing:0.04em;color:#121212;font-weight:600;">beingbami.xyz</td>
-          </tr><tr style="height:4px;"><td></td><td></td><td></td><td></td><td></td></tr><tr>
-            <td style="width:28px;height:28px;background:#8a6400;"></td><td style="width:4px;"></td>
-            <td style="width:28px;height:28px;background:#2f5fd0;"></td><td></td><td></td>
-          </tr></table>
+        <tr><td style="padding:28px 28px;border-bottom:1px solid rgba(47,95,208,0.18);text-align:center;">
+          <img src="https://beingbami.xyz/logo-wide.svg" width="164" height="40" alt="BeingBami" style="display:block;margin:0 auto;width:164px;height:auto;border:0;" />
         </td></tr>
         <tr><td style="padding:28px;">
           <p style="margin:0 0 20px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6d6d6d;">New project brief</p>
