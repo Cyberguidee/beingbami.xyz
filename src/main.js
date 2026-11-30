@@ -93,7 +93,7 @@ if (briefForm) {
         if (!res.ok || !data.ok) throw new Error(data.error || "Failed to send");
         if (status) {
           status.className = "form-status is-success";
-          status.textContent = "Brief sent. I’ll get back to you soon.";
+          status.innerHTML = "<strong>Brief sent</strong>Your message has been delivered. I’ll get back to you soon.";
         }
         briefForm.reset();
       })
