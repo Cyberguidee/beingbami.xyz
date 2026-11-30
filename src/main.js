@@ -14,25 +14,96 @@ setHeader();
 window.addEventListener("scroll", setHeader, { passive: true });
 
 const briefForm = document.querySelector("[data-brief-form]");
-briefForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
 
-  const data = new FormData(briefForm);
-  const name = String(data.get("name") || "").trim();
-  const email = String(data.get("email") || "").trim();
-  const type = String(data.get("type") || "").trim();
-  const message = String(data.get("message") || "").trim();
+if (briefForm) {
+  const status = briefForm.querySelector("[data-form-status]");
+  const submitBtn = briefForm.querySelector("[data-brief-submit]");
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const subject = `Project brief from ${name || "the website"}`;
-  const body = [
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Project type: ${type}`,
-    "",
-    message,
-  ].join("\n");
+  const setFieldError = (name, message) => {
+    const field = briefForm.querySelector(`[data-field="${name}"]`);
+    const error = field?.querySelector(".field-error");
+    const input = field?.querySelector("input, select, textarea");
+    if (error) error.textContent = message;
+    field?.classList.toggle("invalid", Boolean(message));
+    input?.setAttribute("aria-invalid", message ? "true" : "false");
+  };
 
-  window.location.href = `mailto:ayobamiy11k@gmail.com?subject=${encodeURIComponent(
-    subject,
-  )}&body=${encodeURIComponent(body)}`;
-});
+  const clearStatus = () => {
+    if (status) {
+      status.textContent = "";
+      status.className = "form-status";
+    }
+  };
+
+  const sanitize = (value, max) =>
+    String(value || "")
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .trim()
+      .slice(0, max);
+
+  briefForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    clearStatus();
+    ["name", "email", "type", "message"].forEach((name) => setFieldError(name, ""));
+
+    const data = new FormData(briefForm);
+    const name = sanitize(data.get("name"), 80);
+    const email = sanitize(data.get("email"), 120);
+    const type = sanitize(data.get("type"), 60);
+    const message = sanitize(data.get("message"), 2000);
+
+    let valid = true;
+    if (name.length < 2) {
+      setFieldError("name", "Please enter your name.");
+      valid = false;
+    }
+    if (!emailPattern.test(email)) {
+      setFieldError("email", "Please enter a valid email address.");
+      valid = false;
+    }
+    if (message.length < 20) {
+      setFieldError("message", "Please add a bit more detail (at least 20 characters).");
+      valid = false;
+    }
+    if (!valid) {
+      if (status) {
+        status.textContent = "Please fix the highlighted fields.";
+        status.classList.add("is-error");
+      }
+      return;
+    }
+
+    const subject = `Project brief from ${name}`;
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Project type: ${type}`,
+      "",
+      message,
+    ].join("\n");
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add("is-sending");
+    }
+    if (status) {
+      status.textContent = "Opening your email client...";
+      status.classList.add("is-info");
+    }
+
+    const mailto = `mailto:ayobamiy11k@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+
+    window.setTimeout(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("is-sending");
+      }
+      if (status) {
+        status.className = "form-status is-success";
+        status.innerHTML = 'Your email client should open with the brief. If it did not, email <a href="mailto:ayobamiy11k@gmail.com">ayobamiy11k@gmail.com</a> directly.';
+      }
+    }, 900);
+  });
+}
