@@ -17,7 +17,7 @@
   }
 
   const key = process.env.RESEND_API_KEY;
-  if (!key) return res.status(500).json({ ok: false, error: "Mail not configured" });
+  if (!key) return res.status(500).json({ ok: false, error: "Could not send your brief right now. Please try again later." });
 
   const from = process.env.RESEND_FROM || "BeingBami <hello@beingbami.xyz>";
   const to = process.env.CONTACT_TO || "ayobamiy11k@gmail.com";
@@ -32,10 +32,12 @@
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
-      return res.status(502).json({ ok: false, error: data?.message || "Failed to send" });
+      console.error("Contact mail send failed", { status: r.status, message: data?.message });
+      return res.status(502).json({ ok: false, error: "Could not send your brief right now. Please email ayobamiy11k@gmail.com directly." });
     }
     return res.status(200).json({ ok: true });
   } catch (err) {
-    return res.status(500).json({ ok: false, error: "Failed to send" });
+    console.error("Contact mail send failed", err);
+    return res.status(500).json({ ok: false, error: "Could not send your brief right now. Please email ayobamiy11k@gmail.com directly." });
   }
 }
