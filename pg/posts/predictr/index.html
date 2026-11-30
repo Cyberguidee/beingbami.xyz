@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Predictr | Playground | Emmanuel Ayobami</title>
+    <meta name="description" content="Why I built Predictr: a sports betting prediction companion for building and tracking tickets on SportyBet." />
+    <meta name="author" content="Emmanuel Ayobami (Bami / 9GreenRats)" />
+    <meta name="theme-color" content="#050505" />
+    <link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://pg.beingbami.xyz/posts/predictr" />
+    <meta property="og:type" content="article" />
+    <meta property="article:author" content="Emmanuel Ayobami" />
+    <meta property="og:title" content="Predictr | Playground | Emmanuel Ayobami" />
+    <meta property="og:description" content="A sports betting prediction companion for building and tracking tickets." />
+    <meta property="og:url" content="https://pg.beingbami.xyz/posts/predictr" />
+    <meta property="og:image" content="https://pg.beingbami.xyz/images/predictr/predictr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@beingbami" />
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Predictr | Playground","description":"Why I built Predictr: a sports betting prediction companion for building and tracking tickets on SportyBet.","image":"https://pg.beingbami.xyz/images/predictr/predictr.png","url":"https://pg.beingbami.xyz/posts/predictr","author":{"@type":"Person","name":"Emmanuel Ayobami","alternateName":["Bami","9GreenRats"],"url":"https://beingbami.xyz","sameAs":["https://x.com/beingbami","https://github.com/9GreenRats","https://beingbami.xyz"]},"publisher":{"@type":"Person","name":"Emmanuel Ayobami","url":"https://beingbami.xyz"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="accent-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="/" aria-label="Playground home">
+          <img class="logo logo-wide" src="/logo-wide.svg" alt="" aria-hidden="true" />
+          <img class="logo logo-mark" src="/logo-mark.svg" alt="Bami logo" />
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <article>
+        <header class="article-hero shell">
+          <a class="back-link" href="/"><span aria-hidden="true">←</span> All projects</a>
+          <div class="article-head">
+            <p class="eyebrow">Predictr</p>
+            <h1>A sports betting prediction companion I wanted in my pocket</h1>
+            <p class="article-lead">Predictr helps me go from prediction to ticket faster. It brings predictions, ticket building, and booking flow into one place instead of making me jump between tools.</p>
+          </div>
+          <dl class="article-meta">
+            <div><dt>Worked on</dt><dd>2025 – 2026</dd></div>
+            <div><dt>Built with</dt><dd>Python, FastAPI, React, Supabase, Telegram, Capacitor</dd></div>
+            <div><dt>Platform</dt><dd>Web, Android, Chrome extension, Telegram</dd></div>
+          </dl>
+          <figure class="article-shot">
+            <img src="/images/predictr/predictr.png" alt="Predictr app" />
+          </figure>
+        </header>
+
+        <div class="article-body">
+          <p>I built Predictr because the process around betting tickets was more scattered than it needed to be. I wanted a companion that could help me check predictions, build a ticket, and move quickly when I already had an idea of what I wanted to play.</p>
+
+          <h2>Why I built it</h2>
+          <p>The problem wasn’t just getting predictions. It was the gap between a prediction and a usable ticket. I wanted something that could reduce that friction: look at options, make decisions, build a ticket, and get to a booking code without turning the whole thing into a manual chore.</p>
+
+          <h2>What it does</h2>
+          <p>Predictr is a sports betting prediction companion. The Telegram bot can build a ticket to a target odds and return a booking code and share link. The wider Predictr system also includes a web dashboard, Android app, Chrome extension, and landing page.</p>
+          <p>The bot works against SportyBet’s live catalog and booking flow. That means it isn’t boxed into a narrow manual list; it can work with the markets available through SportyBet while still keeping the user in control of the final bet.</p>
+
+          <div class="inline-gallery">
+            <figure>
+              <img src="/images/predictr/predictr-mobile-build.png" alt="Predictr mobile build screen" loading="lazy" decoding="async" />
+              <figcaption>Building a ticket.</figcaption>
+            </figure>
+            <figure>
+              <img src="/images/predictr/predictr-mobile-ticket.png" alt="Predictr mobile ticket screen" loading="lazy" decoding="async" />
+              <figcaption>A finished ticket.</figcaption>
+            </figure>
+          </div>
+
+          <h2>How it works</h2>
+          <p>On the bot side, you can ask for a ticket at a target odds. It searches live fixtures and markets, evaluates picks, builds the ticket, re-validates the legs, and returns a booking code. It’s assisted mode only: it doesn’t place bets, hold funds, or ask for your SportyBet login.</p>
+          <p>On the product side, the ML service generates predictions and ticket artifacts, the dashboard shows tickets and settled results, and the mobile/extension surfaces make the system easier to use in different contexts.</p>
+
+          <h2>Tradeoffs and limits</h2>
+          <p>The main tradeoff is speed and convenience versus certainty. Predictions are helpful, but they are not guarantees. The product is designed to help with decisions and ticket building, not to pretend betting is risk-free.</p>
+          <p>There’s also a split between the prediction engine and the bot flow: they solve related problems, but they aren’t the same system doing the same job. That’s part of why Predictr has multiple surfaces instead of one single app screen.</p>
+
+          <h2>Try it</h2>
+          <div class="download-list">
+            <a class="download-link" href="https://t.me/StakePredictrBot" target="_blank" rel="noopener noreferrer">
+              <span class="download-title">Telegram bot</span>
+              <span class="download-meta">@StakePredictrBot</span>
+            </a>
+            <a class="download-link" href="/downloads/predictr/Predictr.apk" download>
+              <span class="download-title">Android app</span>
+              <span class="download-meta">Predictr.apk</span>
+            </a>
+            <a class="download-link" href="/downloads/predictr/Predictr-extension.zip" download>
+              <span class="download-title">Chrome extension</span>
+              <span class="download-meta">Predictr-extension.zip</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="article-next">
+          <div class="shell">
+            <a class="next-post" href="/posts/pixel-defence">
+              <span class="article-label">Next project</span>
+              <span class="next-title">Pixel Defence <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+        <footer class="site-footer-simple shell">
+      <span>© 2026 Emmanuel Ayobami</span>
+      <div class="site-footer-simple-links">
+        <a href="/about">About</a>
+        <a href="https://beingbami.xyz" target="_blank" rel="noopener noreferrer">Main site</a>
+        <a href="https://github.com/9GreenRats" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://x.com/beingbami" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+    </footer>
+  </body>
+</html>
