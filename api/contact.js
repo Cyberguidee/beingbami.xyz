@@ -19,7 +19,7 @@
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(500).json({ ok: false, error: "Mail not configured" });
 
-  const from = process.env.RESEND_FROM || "BeingBami <onboarding@resend.dev>";
+  const from = process.env.RESEND_FROM || "BeingBami <hello@beingbami.xyz>";
   const to = process.env.CONTACT_TO || "ayobamiy11k@gmail.com";
   const subject = `Project brief from ${n}`;
   const text = [`Name: ${n}`, `Email: ${e}`, `Project type: ${t}`, "", m].join("\n");
