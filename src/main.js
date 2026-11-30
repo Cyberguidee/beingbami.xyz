@@ -74,36 +74,40 @@ if (briefForm) {
       return;
     }
 
-    const subject = `Project brief from ${name}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Project type: ${type}`,
-      "",
-      message,
-    ].join("\n");
-
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.classList.add("is-sending");
     }
     if (status) {
-      status.textContent = "Opening your email client...";
+      status.textContent = "Sending your brief...";
       status.classList.add("is-info");
     }
 
-    const mailto = `mailto:ayobamiy11k@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-
-    window.setTimeout(() => {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("is-sending");
-      }
-      if (status) {
-        status.className = "form-status is-success";
-        status.innerHTML = 'Your email client should open with the brief. If it did not, email <a href="mailto:ayobamiy11k@gmail.com">ayobamiy11k@gmail.com</a> directly.';
-      }
-    }, 900);
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, type, message }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || "Failed to send");
+        if (status) {
+          status.className = "form-status is-success";
+          status.textContent = "Brief sent. I’ll get back to you soon.";
+        }
+        briefForm.reset();
+      })
+      .catch((err) => {
+        if (status) {
+          status.className = "form-status is-error";
+          status.textContent = err?.message || "Could not send right now. Please email ayobamiy11k@gmail.com directly.";
+        }
+      })
+      .finally(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("is-sending");
+        }
+      });
   });
 }
