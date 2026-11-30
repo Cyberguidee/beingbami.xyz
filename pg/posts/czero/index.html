@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C-Zero | Playground | Emmanuel Ayobami</title>
+    <meta name="description" content="Why I built C-Zero: my PC had no webcam, and I needed to use my Android phone as a webcam for a video assessment." />
+    <meta name="author" content="Emmanuel Ayobami (Bami / 9GreenRats)" />
+    <meta name="theme-color" content="#050505" />
+    <link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://pg.beingbami.xyz/posts/czero" />
+    <meta property="og:type" content="article" />
+    <meta property="article:author" content="Emmanuel Ayobami" />
+    <meta property="og:title" content="C-Zero | Playground | Emmanuel Ayobami" />
+    <meta property="og:description" content="My PC had no webcam, so I built C-Zero to use my Android phone as a webcam on Windows." />
+    <meta property="og:url" content="https://pg.beingbami.xyz/posts/czero" />
+    <meta property="og:image" content="https://pg.beingbami.xyz/images/czero/czero-overview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@beingbami" />
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"C-Zero | Playground","description":"Why I built C-Zero: using an Android phone as a webcam for a Windows PC over WiFi.","image":"https://pg.beingbami.xyz/images/czero/czero-overview.png","url":"https://pg.beingbami.xyz/posts/czero","author":{"@type":"Person","name":"Emmanuel Ayobami","alternateName":["Bami","9GreenRats"],"url":"https://beingbami.xyz","sameAs":["https://x.com/beingbami","https://github.com/9GreenRats","https://beingbami.xyz"]},"publisher":{"@type":"Person","name":"Emmanuel Ayobami","url":"https://beingbami.xyz"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="accent-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="/" aria-label="Playground home">
+          <img class="logo logo-wide" src="/logo-wide.svg" alt="" aria-hidden="true" />
+          <img class="logo logo-mark" src="/logo-mark.svg" alt="Bami logo" />
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <article>
+        <header class="article-hero shell">
+          <a class="back-link" href="/"><span aria-hidden="true">←</span> All projects</a>
+          <div class="article-head">
+            <p class="eyebrow">C-Zero</p>
+            <h1>Using my phone as a webcam when my PC didn’t have one</h1>
+            <p class="article-lead">I built C-Zero because my PC had no webcam and I needed one for a video assessment. I used my Android phone as the camera and connected it to Windows over WiFi.</p>
+          </div>
+          <dl class="article-meta">
+            <div><dt>Worked on</dt><dd>2026</dd></div>
+            <div><dt>Built with</dt><dd>Go, Android/Kotlin, WebView2, ffmpeg</dd></div>
+            <div><dt>Platform</dt><dd>Windows + Android</dd></div>
+          </dl>
+          <figure class="article-shot">
+            <img src="/images/czero/czero-overview.png" alt="C-Zero on Android and Windows" />
+          </figure>
+        </header>
+
+        <div class="article-body">
+          <p>My PC had no webcam, and I needed one for a video assessment. I had my Android phone and my Windows PC, so I built C-Zero to connect them and use the phone as a webcam.</p>
+
+          <h2>Why I built it</h2>
+          <p>I needed a simple way to get on camera for the assessment. My PC had no webcam, but my phone did. C-Zero was the bridge: connect the phone to the PC over WiFi and use it as a camera in the apps I needed.</p>
+          <p>I didn’t want a cloud service, an account, or a complicated setup. I wanted to open an app on my phone, connect it to my PC, and have the phone show up as a camera.</p>
+
+          <h2>How it works</h2>
+          <p>C-Zero connects your Android phone and your Windows PC over the same WiFi network. The phone captures video, sends it to the Windows app, and the Windows app exposes it as a camera device called <strong>C-Zero Camera</strong>. Once it’s connected, you can select it in apps like Zoom, Chrome, or Teams.</p>
+
+          <figure>
+            <img src="/images/czero/setup-overview.png" alt="C-Zero pairing screen on Android and Windows" loading="lazy" decoding="async" />
+            <figcaption>The phone and Windows app during setup.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Install the Android app on your phone and the Windows app on your PC.</li>
+            <li>Open both apps on the same WiFi network.</li>
+            <li>Start the camera on your phone and connect it to the Windows app.</li>
+            <li>Choose <strong>C-Zero Camera</strong> in the app you want to use.</li>
+          </ol>
+
+          <div class="inline-gallery">
+            <figure>
+              <img src="/images/czero/phone-streaming.png" alt="C-Zero Android app streaming screen" loading="lazy" decoding="async" />
+              <figcaption>The Android app.</figcaption>
+            </figure>
+            <figure>
+              <img src="/images/czero/desktop-connected.png" alt="C-Zero Windows app connected screen" loading="lazy" decoding="async" />
+              <figcaption>The Windows app.</figcaption>
+            </figure>
+          </div>
+
+          <h2>What I learned building it</h2>
+          <p>The hard part wasn’t the idea. It was making the connection feel simple while handling the messy parts underneath: device pairing, streaming, and getting Windows to treat the phone like a normal camera. The product has to feel boring to use, even when the system behind it isn’t.</p>
+
+          <h2>Current state</h2>
+          <p>C-Zero is usable for the core job: turning the phone into a webcam on Windows. There’s still room to improve setup, reliability, and polish, but it already solves the problem I built it for.</p>
+
+          <h2>Downloads</h2>
+          <div class="download-list">
+            <a class="download-link" href="/downloads/czero/C-Zero-Setup.exe" download>
+              <span class="download-title">Windows installer</span>
+              <span class="download-meta">C-Zero-Setup.exe</span>
+            </a>
+            <a class="download-link" href="/downloads/czero/C-Zero.apk" download>
+              <span class="download-title">Android app</span>
+              <span class="download-meta">C-Zero.apk</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="article-next">
+          <div class="shell">
+            <a class="next-post" href="/posts/predictr">
+              <span class="article-label">Next project</span>
+              <span class="next-title">Predictr <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+        <footer class="site-footer-simple shell">
+      <span>© 2026 Emmanuel Ayobami</span>
+      <div class="site-footer-simple-links">
+        <a href="/about">About</a>
+        <a href="https://beingbami.xyz" target="_blank" rel="noopener noreferrer">Main site</a>
+        <a href="https://github.com/9GreenRats" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://x.com/beingbami" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+    </footer>
+  </body>
+</html>
